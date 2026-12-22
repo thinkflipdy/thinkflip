@@ -1,0 +1,247 @@
+.page {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: clamp(28px, 6vw, 64px) clamp(18px, 5vw, 32px);
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-paper);
+  padding: clamp(28px, 5vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kicker {
+  font-size: 0.78rem;
+  color: var(--accent-sepia);
+  letter-spacing: 0.12em;
+}
+
+.title {
+  font-family: var(--font-serif-stack);
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+
+.subtitle {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-paper);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-sage);
+}
+
+.statusDotPending {
+  background-color: var(--accent-sepia);
+}
+
+.sectionCard {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-paper);
+  padding: clamp(22px, 4.5vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sectionTitle {
+  font-family: var(--font-serif-stack);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.sectionDesc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.qrForm {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qrInput {
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.qrInput::placeholder {
+  color: var(--text-secondary);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.notice {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.noticeError {
+  color: #8f4739;
+}
+
+.notionLinkBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-paper);
+}
+
+.notionLinkText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notionLinkText strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.notionLinkText span {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.widgetList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 580px) {
+  .widgetList {
+    grid-template-columns: 1fr;
+  }
+}
+
+.widgetItem {
+  border: 1px solid var(--border-line);
+  border-radius: 14px;
+  background-color: var(--bg-paper);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.widgetInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.widgetLabel {
+  font-size: 0.76rem;
+  color: var(--accent-sepia);
+}
+
+.widgetName {
+  font-family: var(--font-serif-stack);
+  font-size: 1.06rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.widgetDesc {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.widgetPath {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: var(--accent-sepia);
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-line);
+  border-radius: 8px;
+  padding: 6px 10px;
+  word-break: break-all;
+}
+
+.widgetActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.widgetActions > a,
+.widgetActions > button {
+  flex: 1 1 110px;
+  text-decoration: none;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+}
+
+.footerNote {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  padding-bottom: 12px;
+}

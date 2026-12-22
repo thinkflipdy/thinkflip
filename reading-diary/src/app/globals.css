@@ -1,0 +1,194 @@
+:root {
+  color-scheme: light;
+
+  /* 성인 에디토리얼 미니멀 팔레트 */
+  --bg-paper: #faf7f2;
+  --surface-card: #fffcf7;
+  --surface-subtle: #f5efe6;
+  --border-line: #e8dfd1;
+  --border-strong: #d8cbb8;
+
+  --text-primary: #4a3728;
+  --text-secondary: #8b7765;
+
+  --accent-highlight: #f6e27f;
+  --accent-highlight-soft: rgba(246, 226, 127, 0.55);
+  --accent-sage: #7d8563;
+  --accent-sage-hover: #6c7454;
+  --accent-sepia: #9c7a5b;
+
+  --shadow-paper: 0 10px 32px rgba(74, 55, 40, 0.05), 0 1px 3px rgba(74, 55, 40, 0.04);
+  --shadow-card: 0 14px 36px rgba(74, 55, 40, 0.07), 0 2px 6px rgba(74, 55, 40, 0.04);
+
+  --radius-sheet: 18px;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  --font-serif-stack: var(--font-serif), "Noto Serif KR", "Batang", Georgia, serif;
+  --font-sans-stack: var(--font-sans), "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  font-family: var(--font-sans-stack);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 종이 질감의 은은한 온기 */
+body {
+  background-image: radial-gradient(
+    ellipse at top center,
+    rgba(255, 252, 247, 0.85) 0%,
+    rgba(250, 247, 242, 1) 70%
+  );
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-sepia);
+  outline-offset: 2px;
+}
+
+/* 형광펜 밑줄 강조 */
+.highlighter-mark {
+  display: inline;
+  background-image: linear-gradient(
+    transparent 56%,
+    var(--accent-highlight-soft) 56%,
+    var(--accent-highlight-soft) 94%,
+    transparent 94%
+  );
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+/* 노션 임베드 전용 넉넉한 여백 캔버스 */
+.embed-shell {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 5vw, 44px);
+}
+
+/* 에디토리얼 공통 버튼 */
+.btn-sage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--accent-sage);
+  background-color: var(--accent-sage);
+  color: var(--surface-card);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn-sage:hover:not(:disabled) {
+  background-color: var(--accent-sage-hover);
+}
+
+.btn-sage:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-sage:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-paper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-line);
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-paper:hover:not(:disabled) {
+  border-color: var(--accent-sepia);
+  background-color: var(--surface-subtle);
+}
+
+.btn-paper:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-paper:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-text-quiet {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-text-quiet:hover:not(:disabled) {
+  color: var(--text-primary);
+  background-color: var(--surface-subtle);
+}
+
+.btn-text-quiet:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

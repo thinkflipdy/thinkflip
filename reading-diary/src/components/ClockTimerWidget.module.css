@@ -1,0 +1,318 @@
+.sheet {
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-paper);
+  padding: clamp(22px, 4.5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* 상단: 실시간 한국 표준시 */
+.clockHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.clockMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dateText {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
+}
+
+.zoneBadge {
+  font-size: 0.75rem;
+  color: var(--accent-sepia);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-paper);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.01em;
+}
+
+.clockRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.periodLabel {
+  font-family: var(--font-serif-stack);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--accent-sepia);
+}
+
+.clockDigits {
+  font-family: var(--font-serif-stack);
+  font-size: clamp(1.85rem, 6vw, 2.5rem);
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-line);
+}
+
+/* 중단: 원형 게이지 + 타이머 */
+.timerGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(20px, 4vw, 32px);
+}
+
+@media (max-width: 480px) {
+  .timerGrid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+}
+
+.gaugeWrap {
+  position: relative;
+  width: 164px;
+  height: 164px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gaugeSvg {
+  width: 164px;
+  height: 164px;
+  transform: rotate(-90deg);
+}
+
+.gaugeTrack {
+  fill: none;
+  stroke: var(--border-line);
+  stroke-width: 7;
+}
+
+.gaugeGuide {
+  fill: none;
+  stroke: var(--border-line);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.gaugeProgress {
+  fill: none;
+  stroke: var(--accent-sage);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gaugeCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 16px;
+  text-align: center;
+}
+
+.gaugePercent {
+  font-family: var(--font-serif-stack);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gaugeSub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.timerPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.timerHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 480px) {
+  .timerHeading {
+    justify-content: center;
+  }
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-sepia);
+  background-color: transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.statusDotRunning {
+  border-color: var(--accent-sage);
+  background-color: var(--accent-sage);
+}
+
+.timerDigits {
+  font-family: var(--font-serif-stack);
+  font-size: clamp(1.9rem, 5.5vw, 2.35rem);
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.goalNote {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  min-height: 1.4em;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .controls {
+    justify-content: center;
+  }
+}
+
+.controls > button {
+  flex: 1 1 112px;
+}
+
+/* 하단: 일일 목표 시간 설정 */
+.goalSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.goalTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.goalLabel {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.goalControlsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.presetGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.presetButton {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-paper);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  transition: all 0.18s ease;
+}
+
+.presetButton:hover {
+  border-color: var(--accent-sepia);
+  color: var(--text-primary);
+}
+
+.presetButtonActive {
+  border-color: var(--accent-sage);
+  background-color: var(--accent-sage);
+  color: var(--surface-card);
+}
+
+.presetButtonActive:hover {
+  border-color: var(--accent-sage-hover);
+  background-color: var(--accent-sage-hover);
+  color: var(--surface-card);
+}
+
+.customGoalWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-line);
+  background-color: var(--bg-paper);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.customGoalInput {
+  width: 48px;
+  border: none;
+  background: transparent;
+  text-align: right;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.customGoalInput:focus-visible {
+  outline: none;
+}
+
+.customGoalWrap:focus-within {
+  border-color: var(--accent-sepia);
+}
